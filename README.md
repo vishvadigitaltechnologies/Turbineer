@@ -1,6 +1,6 @@
 # TURBINEER — website
 
-Static HTML website for Turbineer Industrial Services (https://turbineer.vercel.app).
+Static HTML website for Turbineer Industrial Services.
 No build step: Vercel serves the `web/` folder as is (see `vercel.json`).
 
 ## Files
