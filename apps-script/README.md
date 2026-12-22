@@ -21,9 +21,10 @@ The website only sends a **target name**. The script maps it to an address held 
 
 | Website build | Command | Target | Recipient |
 | ------------- | ------- | ------ | --------- |
-| Local testing | `npm start` | `stage` | rankyoudigitalclient@gmail.com |
-| Staging | `npm run build:staging` | `stage` | rankyoudigitalclient@gmail.com |
-| Live | `npm run build` | `live` | rankyoudigitalclient@gmail.com (temporary; switch to turbineer_001@outlook.com when the company is ready) |
+| Local testing | serve `web/` locally | `live` | turbineerconsultancy@gmail.com |
+| Live | Vercel serves `web/` | `live` | turbineerconsultancy@gmail.com |
+
+`turbineerconsultancy@gmail.com` is the **internal** receiving inbox and must never appear on the website. The public contact address shown on the site is `turbineer_001@outlook.com`.
 
 To stop accepting a target, remove it from `RECIPIENTS` in Script Properties.
 
@@ -49,9 +50,9 @@ To stop accepting a target, remove it from `RECIPIENTS` in Script Properties.
    export const FORMS_ENDPOINT = 'https://script.google.com/macros/s/…/exec';
    ```
    The URL is public by design; it is not a secret.
-9. **Test.** Run `npm start`, open <http://localhost:4200/careers>, submit an application with a CV, and check the **stage** inbox (rankyoudigitalclient@gmail.com). Check the CV opens.
-10. **Staging test.** Run `npm run build:staging`, serve `dist/turbineer-web/browser`, submit, and check rankyoudigitalclient@gmail.com.
-11. **Live test** (only after approval to go live). Deploy the live build, submit one real test application, and check the **turbineer_001@outlook.com** inbox, including Junk, and the attachment.
+9. **Test.** Run `npm start`, open <http://localhost:4200/careers>, submit an application with a CV, and check the receiving inbox (turbineerconsultancy@gmail.com). Check the CV opens.
+10. **Staging test.** Run `npm run build:staging`, serve `dist/turbineer-web/browser`, submit, and check turbineerconsultancy@gmail.com.
+11. **Live test** (only after approval to go live). Deploy the live build, submit one real test application, and check the **turbineerconsultancy@gmail.com** inbox, including Spam, and the attachment.
 
 **Updating the script later** (for example when `Code.gs` changes):
 1. Paste the new `Code.gs` and save.
@@ -122,9 +123,11 @@ Each CV is then also saved as `YYYY-MM-DD_<ref>_<filename>`. Files inherit the f
 ## 6. Production checklist
 
 - [x] Script deployed: Execute as **Me**, access **Anyone**. `setupTurbineer()` has been run.
-- [x] The forms endpoint (`web/forms.js`) is set to the `/exec` URL of deployment `AKfycbx7Axv…` (owned by rankyoudigitalclient@gmail.com).
+- [x] The forms endpoint (`web/forms.js`) is set to the `/exec` URL of deployment `AKfycbzqtlNg…` (owned by turbineerconsultancy@gmail.com, Version 1, 22 Dec 2026). The old rankyoudigitalclient deployment `AKfycbx7Axv…` is no longer used.
 - [x] The latest `Code.gs` (all three forms, including the optional CV on Enquire Now and the `attached` count) is deployed as a **new version** of that deployment (16 Dec 2026).
 - [x] End-to-end test, 16 Dec 2026: Careers (1.2 MB PDF, 4.2 MB PDF, DOCX), Enquire Now (with and without CV), Contact Us and Request Manpower all received at **rankyoudigitalclient@gmail.com**, with every CV attached.
-- [ ] Live test, after approval to deploy: received at **turbineer_001@outlook.com**. Check Junk; mark it *Not junk* if needed.
+- [x] Script moved to **turbineerconsultancy@gmail.com** and `setupTurbineer()` run there, so it sends from and delivers to that account (22 Dec 2026).
+- [x] Real test, 22 Dec 2026: Careers (1.2 MB PDF, 4.2 MB PDF, DOCX), Enquire Now (1.2 MB CV), Contact Us and Request Manpower all accepted with `status: sent`; every CV reported `attached: 1`. A 6.3 MB CV was refused before sending.
+- [x] Arrival confirmed by the user: all six test emails received in the turbineerconsultancy@gmail.com inbox, with CVs (22 Dec 2026).
 - [ ] Optional: Drive archive folder created, private, ID set.
 - [ ] Note the owning account's details. Its daily quota (100 on a free account) limits applications per day.
