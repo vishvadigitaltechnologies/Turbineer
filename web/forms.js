@@ -22,8 +22,8 @@
   var CONFIG = {
     /** Apps Script → Deploy → Web app URL (deployment "Careers v1"). */
     endpoint:
-      'https://script.google.com/macros/s/AKfycbx7Axv_xwj74y0m93zePUTFh_lMP5Giin-pp970S3hRgCSJS03FENjzTO_m_ygdJ519/exec',
-    /** 'live' → rankyoudigitalclient@gmail.com for now (company inbox later), mapped in the script. */
+      'https://script.google.com/macros/s/AKfycbzqtlNgHxvYQht6kydedavQ3gwqyQtklibpoLv_MOxh0Rfii-WAu9aRiupWfp1pQBWSCA/exec',
+    /** 'live' → the internal receiving inbox, mapped server side in the Apps Script (never in this file). */
     target: 'live',
   };
 
