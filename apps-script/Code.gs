@@ -53,9 +53,10 @@ var BRAND = { navy: '#101C2C', orange: '#F28C28', bg: '#F4F6F8', text: '#202B38'
 function setupTurbineer() {
   PropertiesService.getScriptProperties().setProperties({
     RECIPIENTS: JSON.stringify({
-      stage: 'rankyoudigitalclient@gmail.com',
-      // Temporary: all live submissions go to rankyoudigitalclient@gmail.com. Company inbox later: turbineer_001@outlook.com
-      live: 'rankyoudigitalclient@gmail.com',
+      // Internal receiving inbox for ALL form notifications (never shown on the website).
+      // The public contact address on the website stays turbineer_001@outlook.com.
+      stage: 'turbineerconsultancy@gmail.com',
+      live: 'turbineerconsultancy@gmail.com',
     }),
     // Optional: ID of a private Google Drive folder for CV copies ('' = no archive).
     ARCHIVE_FOLDER_ID: '',
